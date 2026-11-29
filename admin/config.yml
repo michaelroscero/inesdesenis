@@ -20,6 +20,7 @@ collections:
           - label: Obras
             name: works
             widget: list
+            required: false
             label_singular: obra
             summary: "{{fields.title.es}}"
             hint: Arrastra las obras para cambiar su orden. Desmarca Publicada para ocultarla sin borrarla.
@@ -27,19 +28,23 @@ collections:
               - label: Identificador (sin espacios)
                 name: id
                 widget: string
+                required: false
                 hint: Identificador único en minúsculas, por ejemplo nueva-obra. No lo cambies después de publicar.
               - label: Publicada
                 name: published
                 widget: boolean
+                required: false
                 default: true
               - label: Obra destacada en portada
                 name: featured
                 widget: boolean
+                required: false
                 default: false
                 hint: Marca solo una obra como destacada. Si ninguna está marcada, se usa la primera obra publicada.
               - label: Presentación visual
                 name: layout
                 widget: select
+                required: false
                 options:
                   - { label: Obra destacada, value: featured }
                   - { label: Carrusel de imágenes, value: carousel }
@@ -50,6 +55,7 @@ collections:
               - label: Disponibilidad
                 name: availability
                 widget: select
+                required: false
                 options:
                   - { label: Consultar disponibilidad, value: enquire }
                   - { label: Disponible (consultar), value: available }
@@ -59,9 +65,10 @@ collections:
               - label: Título
                 name: title
                 widget: object
+                required: false
                 fields:
-                  - { label: Español, name: es, widget: string }
-                  - { label: English, name: en, widget: string }
+                  - { label: Español, name: es, widget: string, required: false }
+                  - { label: English, name: en, widget: string, required: false }
               - label: Subtítulo
                 name: subtitle
                 widget: object
@@ -106,27 +113,30 @@ collections:
                   - label: Concepto
                     name: label
                     widget: object
+                    required: false
                     fields:
-                      - { label: Español, name: es, widget: string }
-                      - { label: English, name: en, widget: string }
+                      - { label: Español, name: es, widget: string, required: false }
+                      - { label: English, name: en, widget: string, required: false }
                   - label: Valor
                     name: value
                     widget: object
+                    required: false
                     fields:
-                      - { label: Español, name: es, widget: string }
-                      - { label: English, name: en, widget: string }
+                      - { label: Español, name: es, widget: string, required: false }
+                      - { label: English, name: en, widget: string, required: false }
               - label: Imágenes
                 name: images
                 widget: list
                 required: false
                 fields:
-                  - { label: Imagen, name: src, widget: image }
+                  - { label: Imagen, name: src, widget: image, required: false }
                   - label: Texto alternativo
                     name: alt
                     widget: object
+                    required: false
                     fields:
-                      - { label: Español, name: es, widget: string }
-                      - { label: English, name: en, widget: string }
+                      - { label: Español, name: es, widget: string, required: false }
+                      - { label: English, name: en, widget: string, required: false }
                   - label: Pie de foto
                     name: caption
                     widget: object
@@ -145,6 +155,6 @@ collections:
                 widget: object
                 required: false
                 fields:
-                  - { label: Autor y referencia, name: title, widget: object, fields: [{ label: Español, name: es, widget: string }, { label: English, name: en, widget: string }] }
-                  - { label: Español, name: es, widget: text }
-                  - { label: English, name: en, widget: text }
+                  - { label: Autor y referencia, name: title, widget: object, required: false, fields: [{ label: Español, name: es, widget: string, required: false }, { label: English, name: en, widget: string, required: false }] }
+                  - { label: Español, name: es, widget: text, required: false }
+                  - { label: English, name: en, widget: text, required: false }

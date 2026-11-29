@@ -357,7 +357,7 @@
   async function renderSite() {
     try {
       const response = await fetch("content/site.json", { cache: "no-store" });
-      if (!response.ok) throw new Error(`Could not load website content (${response.status}).`);
+      if (!response.ok) throw   new Error(`Could not load website content (${response.status}).`);
       const site = await response.json();
       validate(site);
       const publishedWorks = site.works.filter(work => work.published);
