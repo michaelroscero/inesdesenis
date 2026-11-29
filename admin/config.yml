@@ -22,7 +22,7 @@ collections:
             widget: list
             required: false
             label_singular: obra
-            summary: "{{fields.title.es}}"
+            summary: "{{fields.title}}"
             hint: Arrastra las obras para cambiar su orden. Desmarca Publicada para ocultarla sin borrarla.
             fields:
               - label: Identificador (sin espacios)
@@ -52,6 +52,36 @@ collections:
                   - { label: Galería de logos, value: logos }
                   - { label: Imagen y ficha, value: single }
                 default: carousel
+              - label: Posición del contenido visual
+                name: media_position
+                widget: select
+                required: false
+                options:
+                  - { label: Diseño original, value: default }
+                  - { label: Izquierda, value: left }
+                  - { label: Derecha, value: right }
+                  - { label: Encima del texto, value: above }
+                  - { label: Debajo del texto, value: below }
+                default: default
+              - label: Columnas
+                name: columns
+                widget: select
+                required: false
+                options:
+                  - { label: Diseño original, value: default }
+                  - { label: Una columna, value: one }
+                  - { label: Dos columnas, value: two }
+                default: default
+              - label: Tamaño del contenido visual
+                name: media_size
+                widget: select
+                required: false
+                options:
+                  - { label: Diseño original, value: default }
+                  - { label: Pequeño, value: small }
+                  - { label: Mediano, value: medium }
+                  - { label: Grande, value: large }
+                default: default
               - label: Disponibilidad
                 name: availability
                 widget: select
@@ -64,47 +94,25 @@ collections:
                 default: enquire
               - label: Título
                 name: title
-                widget: object
+                widget: string
                 required: false
-                fields:
-                  - { label: Español, name: es, widget: string, required: false }
-                  - { label: English, name: en, widget: string, required: false }
               - label: Subtítulo
                 name: subtitle
-                widget: object
+                widget: string
                 required: false
-                fields:
-                  - { label: Español, name: es, widget: string, required: false }
-                  - { label: English, name: en, widget: string, required: false }
               - label: Técnica, serie y año
                 name: medium
-                widget: object
+                widget: string
                 required: false
-                fields:
-                  - { label: Español, name: es, widget: string, required: false }
-                  - { label: English, name: en, widget: string, required: false }
               - label: Descripción principal
                 name: introduction
-                widget: object
+                widget: text
                 required: false
-                fields:
-                  - { label: Español, name: es, widget: text, required: false }
-                  - { label: English, name: en, widget: text, required: false }
               - label: Texto adicional
                 name: paragraphs
-                widget: object
+                widget: list
                 required: false
-                fields:
-                  - label: Párrafos en español
-                    name: es
-                    widget: list
-                    field: { label: Párrafo, name: paragraph, widget: text }
-                    required: false
-                  - label: Paragraphs in English
-                    name: en
-                    widget: list
-                    field: { label: Paragraph, name: paragraph, widget: text }
-                    required: false
+                field: { label: Párrafo, name: paragraph, widget: text }
               - label: Ficha técnica
                 name: facts
                 widget: list
@@ -112,18 +120,12 @@ collections:
                 fields:
                   - label: Concepto
                     name: label
-                    widget: object
+                    widget: string
                     required: false
-                    fields:
-                      - { label: Español, name: es, widget: string, required: false }
-                      - { label: English, name: en, widget: string, required: false }
                   - label: Valor
                     name: value
-                    widget: object
+                    widget: string
                     required: false
-                    fields:
-                      - { label: Español, name: es, widget: string, required: false }
-                      - { label: English, name: en, widget: string, required: false }
               - label: Imágenes
                 name: images
                 widget: list
@@ -132,18 +134,12 @@ collections:
                   - { label: Imagen, name: src, widget: image, required: false }
                   - label: Texto alternativo
                     name: alt
-                    widget: object
+                    widget: string
                     required: false
-                    fields:
-                      - { label: Español, name: es, widget: string, required: false }
-                      - { label: English, name: en, widget: string, required: false }
                   - label: Pie de foto
                     name: caption
-                    widget: object
+                    widget: string
                     required: false
-                    fields:
-                      - { label: Español, name: es, widget: string, required: false }
-                      - { label: English, name: en, widget: string, required: false }
               - label: Archivo de vídeo
                 name: video
                 widget: file
@@ -155,6 +151,5 @@ collections:
                 widget: object
                 required: false
                 fields:
-                  - { label: Autor y referencia, name: title, widget: object, required: false, fields: [{ label: Español, name: es, widget: string, required: false }, { label: English, name: en, widget: string, required: false }] }
-                  - { label: Español, name: es, widget: text, required: false }
-                  - { label: English, name: en, widget: text, required: false }
+                  - { label: Autor y referencia, name: title, widget: string, required: false }
+                  - { label: Texto del poema, name: text, widget: text, required: false }

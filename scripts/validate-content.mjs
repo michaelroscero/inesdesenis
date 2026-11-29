@@ -48,19 +48,17 @@ for (const work of site.works) {
     throw new Error(`Invalid availability for ${work.id}.`);
   }
 
-  for (const language of ["es", "en"]) {
-    if (!work.title?.[language]?.trim()) {
-      throw new Error(`Artwork ${work.id} needs a ${language} title.`);
-    }
-    if (work.medium && typeof work.medium[language] !== "string") {
-      throw new Error(`Artwork ${work.id} has an invalid ${language} medium field.`);
-    }
-    if (work.introduction && typeof work.introduction[language] !== "string") {
-      throw new Error(`Artwork ${work.id} has an invalid ${language} introduction field.`);
-    }
-    if (work.paragraphs && !Array.isArray(work.paragraphs[language])) {
-      throw new Error(`Artwork ${work.id} has an invalid ${language} paragraphs list.`);
-    }
+  if (!work.title?.trim()) {
+    throw new Error(`Artwork ${work.id} needs a title.`);
+  }
+  if (work.medium && typeof work.medium !== "string") {
+    throw new Error(`Artwork ${work.id} has an invalid medium field.`);
+  }
+  if (work.introduction && typeof work.introduction !== "string") {
+    throw new Error(`Artwork ${work.id} has an invalid introduction field.`);
+  }
+  if (work.paragraphs && !Array.isArray(work.paragraphs)) {
+    throw new Error(`Artwork ${work.id} has an invalid paragraphs list.`);
   }
 
   if (!Array.isArray(work.images)) throw new Error(`Artwork ${work.id} needs an images list.`);
@@ -72,10 +70,8 @@ for (const work of site.works) {
     } catch (error) {
       throw new Error(`Artwork ${work.id} image ${JSON.stringify(image.src)} cannot be accessed at ${filePath}.`, { cause: error });
     }
-    for (const language of ["es", "en"]) {
-      if (!image.alt?.[language]?.trim()) {
-        throw new Error(`Image ${image.src} needs ${language} alternative text.`);
-      }
+    if (!image.alt?.trim()) {
+      throw new Error(`Image ${image.src} needs alternative text.`);
     }
   }
 

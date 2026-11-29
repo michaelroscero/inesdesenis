@@ -1,3 +1,8 @@
 [build]
 command = "node scripts/validate-content.mjs"
 publish = "."
+
+[[redirects]]
+  from = "/en.html"
+  to = "/"
+  status = 301

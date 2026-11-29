@@ -1,51 +1,24 @@
 (function () {
-  const language = document.documentElement.lang === "en" ? "en" : "es";
-  const worksSection = document.querySelector("#obra");
   const email = "inesdesenis@gmail.com";
   const availabilityLabels = {
-    es: {
-      available: "Disponible · consultar",
-      sold: "Vendida",
-      "not-for-sale": "No está a la venta",
-      enquire: "Consultar disponibilidad"
-    },
-    en: {
-      available: "Available · enquire",
-      sold: "Sold",
-      "not-for-sale": "Not for sale",
-      enquire: "Enquire about availability"
-    }
+    available: "Disponible · consultar",
+    sold: "Vendida",
+    "not-for-sale": "No está a la venta",
+    enquire: "Consultar disponibilidad"
   };
   const interfaceText = {
-    es: {
-      selected: "Selección de ",
-      works: " piezas",
-      previous: "Imagen anterior",
-      next: "Imagen siguiente",
-      detail: "Ver pieza",
-      poem: "Leer el poema · Emily Dickinson",
-      spanish: "Español",
-      english: "English",
-      price: "Consultar precio →",
-      available: "Consultar disponibilidad →"
-    },
-    en: {
-      selected: "Selected from a series of ",
-      works: " pieces",
-      previous: "Previous image",
-      next: "Next image",
-      detail: "View pieces",
-      poem: "Read the poem · Emily Dickinson",
-      spanish: "Spanish",
-      english: "English",
-      price: "Enquire about price →",
-      available: "Enquire about availability →"
-    }
+    selected: "Selección de ",
+    works: " piezas",
+    previous: "Imagen anterior",
+    next: "Imagen siguiente",
+    detail: "Ver pieza",
+    poem: "Leer el poema · Emily Dickinson",
+    price: "Consultar precio →",
+    available: "Consultar disponibilidad →"
   };
 
-  function localized(value) {
-    if (typeof value === "string") return value;
-    return value && typeof value === "object" ? value[language] || "" : "";
+  function contentText(value) {
+    return typeof value === "string" ? value : "";
   }
 
   function isSafeAssetPath(value) {
@@ -97,12 +70,12 @@
     const heading = element("div", "artwork-heading");
     heading.append(element("span", "number", String(number).padStart(2, "0")));
     const titleBlock = element("div");
-    const title = element("h3", "", localized(work.title));
+    const title = element("h3", "", contentText(work.title));
     titleBlock.append(title);
-    const subtitle = localized(work.subtitle);
+    const subtitle = contentText(work.subtitle);
     if (subtitle) titleBlock.append(element("p", "french", subtitle));
     heading.append(titleBlock);
-    const medium = localized(work.medium);
+    const medium = contentText(work.medium);
     if (medium) heading.append(element("span", "medium", medium));
     return heading;
   }
@@ -111,10 +84,10 @@
     const figure = element("figure");
     const img = element("img");
     img.src = image.src;
-    img.alt = localized(image.alt);
+    img.alt = contentText(image.alt);
     img.loading = loading || "lazy";
     figure.append(img);
-    const caption = localized(image.caption);
+    const caption = contentText(image.caption);
     if (caption) figure.append(element("figcaption", "", caption));
     return figure;
   }
@@ -123,8 +96,8 @@
     if (!Array.isArray(work.facts) || work.facts.length === 0) return null;
     const list = element("dl");
     for (const fact of work.facts) {
-      const label = localized(fact.label);
-      const value = localized(fact.value);
+      const label = contentText(fact.label);
+      const value = contentText(fact.value);
       if (!label || !value) continue;
       list.append(element("dt", "", label), element("dd", "", value));
     }
@@ -133,11 +106,11 @@
 
   function makeCopy(work) {
     const copy = element("div");
-    const introduction = localized(work.introduction);
+    const introduction = contentText(work.introduction);
     if (introduction) {
       copy.append(element(work.layout === "featured" ? "p" : "p", work.layout === "featured" ? "" : "lede", introduction));
     }
-    const paragraphs = work.paragraphs && work.paragraphs[language];
+    const paragraphs = work.paragraphs;
     if (Array.isArray(paragraphs)) {
       for (const paragraph of paragraphs) {
         if (paragraph) copy.append(element("p", "", paragraph));
@@ -152,8 +125,8 @@
     const controlsId = `${work.id}-track`;
     const carousel = element("div", "art-carousel");
     carousel.setAttribute("role", "region");
-    carousel.setAttribute("aria-label", localized(work.title));
-    carousel.setAttribute("aria-roledescription", language === "es" ? "carrusel" : "carousel");
+    carousel.setAttribute("aria-label", contentText(work.title));
+    carousel.setAttribute("aria-roledescription", "carrusel");
     const track = element("div", "carousel-track");
     track.id = controlsId;
     track.tabIndex = 0;
@@ -161,73 +134,84 @@
       const slide = makeFigure(image);
       slide.className = "carousel-slide";
       slide.setAttribute("role", "group");
-      slide.setAttribute("aria-label", `${language === "es" ? "Imagen" : "Image"} ${index + 1} ${language === "es" ? "de" : "of"} ${images.length}`);
+      slide.setAttribute("aria-label", `Imagen ${index + 1} de ${images.length}`);
       track.append(slide);
     });
     carousel.append(track);
     if (images.length > 1) {
       if (images.length === 5 || images.length === 15 || images.length === 32) {
-        carousel.append(element("p", "index", `${texts().selected}${images.length}${texts().works}`));
+        carousel.append(element("p", "index", `${interfaceText.selected}${images.length}${interfaceText.works}`));
       }
       const controls = element("div", "carousel-controls");
       const previous = element("button", "", "←");
       previous.type = "button";
       previous.dataset.step = "-1";
       previous.setAttribute("aria-controls", controlsId);
-      previous.setAttribute("aria-label", texts().previous);
+      previous.setAttribute("aria-label", interfaceText.previous);
       const count = element("span", "carousel-count", `1 / ${images.length}`);
       count.setAttribute("aria-live", "polite");
       const next = element("button", "", "→");
       next.type = "button";
       next.dataset.step = "1";
       next.setAttribute("aria-controls", controlsId);
-      next.setAttribute("aria-label", texts().next);
+      next.setAttribute("aria-label", interfaceText.next);
       controls.append(previous, count, next);
       carousel.append(controls);
     }
     return carousel;
   }
 
-  function texts() {
-    return interfaceText[language];
-  }
-
   function addInquiry(article, work) {
     const status = work.availability || "enquire";
     if (status === "available" || status === "sold" || status === "not-for-sale") {
-      article.append(element("p", "availability", availabilityLabels[language][status]));
+      article.append(element("p", "availability", availabilityLabels[status]));
     }
     if (status === "sold" || status === "not-for-sale") return;
     const inquiry = element("p", "work-inquiry");
-    const link = element("a", "text-link", status === "available" ? texts().available : texts().price);
-    link.href = `mailto:${email}?subject=${encodeURIComponent(`${texts().price.replace(" →", "")} — ${localized(work.title)}`)}`;
+    const link = element("a", "text-link", status === "available" ? interfaceText.available : interfaceText.price);
+    link.href = `mailto:${email}?subject=${encodeURIComponent(`${interfaceText.price.replace(" →", "")} — ${contentText(work.title)}`)}`;
     inquiry.append(link);
     article.append(inquiry);
   }
 
+  function applyLayoutOptions(composition, work) {
+    const options = [
+      ["media-position", work.media_position, ["left", "right", "above", "below"]],
+      ["work-columns", work.columns, ["one", "two"]],
+      ["media-size", work.media_size, ["small", "medium", "large"]]
+    ];
+    for (const [prefix, value, allowed] of options) {
+      if (allowed.includes(value)) composition.classList.add(`${prefix}-${value}`);
+    }
+  }
+
   function renderFeatured(work, number) {
     const article = element("article", "featured");
+    article.classList.add("work-composition");
+    applyLayoutOptions(article, work);
     article.id = work.id;
     const image = work.images[0];
-    if (image) article.append(makeFigure(image));
-    else article.append(element("figure"));
+    const figure = image ? makeFigure(image) : element("figure");
+    figure.classList.add("work-media");
+    article.append(figure);
     const content = element("div");
-    content.append(element("span", "index", `${String(number).padStart(2, "0")} / ${localized(work.medium)}`));
-    content.append(element("h3", "", localized(work.title)));
-    const subtitle = localized(work.subtitle);
+    content.classList.add("work-copy");
+    content.append(element("span", "index", `${String(number).padStart(2, "0")} / ${contentText(work.medium)}`));
+    content.append(element("h3", "", contentText(work.title)));
+    const subtitle = contentText(work.subtitle);
     if (subtitle) content.append(element("p", "french", subtitle));
-    const introduction = localized(work.introduction);
+    const introduction = contentText(work.introduction);
     if (introduction) content.append(element("p", "", introduction));
-    const paragraphs = work.paragraphs && work.paragraphs[language];
+    const paragraphs = work.paragraphs;
     if (Array.isArray(paragraphs)) paragraphs.forEach(text => text && content.append(element("p", "", text)));
     article.append(content);
     if (work.availability === "available" || work.availability === "sold" || work.availability === "not-for-sale") {
-      content.append(element("p", "availability", availabilityLabels[language][work.availability]));
+      content.append(element("p", "availability", availabilityLabels[work.availability]));
     }
     if (work.availability !== "sold" && work.availability !== "not-for-sale") {
       const inquiry = element("p", "work-inquiry");
-      const link = element("a", "text-link", work.availability === "available" ? texts().available : texts().price);
-      link.href = `mailto:${email}?subject=${encodeURIComponent(`${texts().price.replace(" →", "")} — ${localized(work.title)}`)}`;
+      const link = element("a", "text-link", work.availability === "available" ? interfaceText.available : interfaceText.price);
+      link.href = `mailto:${email}?subject=${encodeURIComponent(`${interfaceText.price.replace(" →", "")} — ${contentText(work.title)}`)}`;
       inquiry.append(link);
       content.append(inquiry);
     }
@@ -238,8 +222,10 @@
     const article = element("article", "artwork");
     article.id = work.id;
     article.append(makeHeading(work, number));
-    const layout = element("div", "lunar-layout");
+    const layout = element("div", "lunar-layout work-composition");
+    applyLayoutOptions(layout, work);
     const figure = element("figure");
+    figure.classList.add("work-media");
     const video = element("video");
     video.controls = true;
     video.preload = "metadata";
@@ -248,20 +234,18 @@
     source.type = "video/mp4";
     video.append(source);
     figure.append(video);
-    layout.append(figure, makeCopy(work));
+    const copy = makeCopy(work);
+    copy.classList.add("work-copy");
+    layout.append(figure, copy);
     article.append(layout);
-    if (work.poem && work.poem[language]) {
+    if (work.poem && work.poem.text) {
       const details = element("details", "lunar-poem");
-      const summary = element("summary", "", texts().poem);
-      const columns = element("div", "poem-columns");
-      for (const lang of ["es", "en"]) {
-        const column = element("div");
-        column.lang = lang;
-        column.append(element("p", "eyebrow", lang === "es" ? texts().spanish : texts().english));
-        column.append(element("p", "verse", work.poem[lang]));
-        columns.append(column);
-      }
-      details.append(summary, element("p", "", localized(work.poem.title)), columns);
+      const summary = element("summary", "", interfaceText.poem);
+      details.append(
+        summary,
+        element("p", "", contentText(work.poem.title)),
+        element("p", "verse", contentText(work.poem.text))
+      );
       article.append(details);
     }
     addInquiry(article, work);
@@ -273,15 +257,20 @@
     article.id = work.id;
     article.append(makeHeading(work, number));
     const images = work.images || [];
-    const overview = element("div", "logos-overview");
-    if (images[0]) overview.append(makeFigure(images[0]));
+    const overview = element("div", "logos-overview work-composition");
+    applyLayoutOptions(overview, work);
+    if (images[0]) {
+      const image = makeFigure(images[0]);
+      image.classList.add("work-media");
+      overview.append(image);
+    }
     const copy = makeCopy(work);
-    copy.className = "logos-questions";
+    copy.classList.add("logos-questions", "work-copy");
     overview.append(copy);
     article.append(overview);
     if (images.length > 1) {
       const details = element("details", "logos-details");
-      details.append(element("summary", "", texts().detail));
+      details.append(element("summary", "", interfaceText.detail));
       const gallery = element("div", "logos-gallery");
       images.slice(1).forEach(image => gallery.append(makeFigure(image)));
       details.append(gallery);
@@ -295,21 +284,25 @@
     const article = element("article", "artwork");
     article.id = work.id;
     article.append(makeHeading(work, number));
+    const composition = element("div", "single-layout work-composition");
+    applyLayoutOptions(composition, work);
     const mainImage = work.images[0];
     if (mainImage) {
       const figure = makeFigure(mainImage);
-      figure.className = "artwork-image";
-      article.append(figure);
+      figure.classList.add("artwork-image", "work-media");
+      composition.append(figure);
     }
     const info = element("div", "artwork-info");
+    info.classList.add("work-copy");
     info.append(makeCopy(work));
     if (work.images.length > 1) {
       const details = element("details");
-      details.append(element("summary", "", texts().detail));
+      details.append(element("summary", "", interfaceText.detail));
       work.images.slice(1).forEach(image => details.append(makeFigure(image)));
       info.append(details);
     }
-    article.append(info);
+    composition.append(info);
+    article.append(composition);
     addInquiry(article, work);
     return article;
   }
@@ -318,9 +311,16 @@
     const article = element("article", "artwork");
     article.id = work.id;
     article.append(makeHeading(work, number));
-    const layout = element("div", "viacrucis-layout");
-    if (work.images.length) layout.append(makeCarousel(work, work.images));
-    layout.append(makeCopy(work));
+    const layout = element("div", "viacrucis-layout work-composition");
+    applyLayoutOptions(layout, work);
+    if (work.images.length) {
+      const carousel = makeCarousel(work, work.images);
+      carousel.classList.add("work-media");
+      layout.append(carousel);
+    }
+    const copy = makeCopy(work);
+    copy.classList.add("work-copy");
+    layout.append(copy);
     article.append(layout);
     addInquiry(article, work);
     return article;
@@ -343,15 +343,15 @@
     const hero = document.querySelector(".hero");
     const heroImage = hero.querySelector(".hero-art img");
     heroImage.src = image.src;
-    heroImage.alt = localized(image.alt);
+    heroImage.alt = contentText(image.alt);
     heroImage.fetchPriority = "high";
-    hero.querySelector(".hero-art figcaption").textContent = localized(image.caption) || localized(work.title);
-    hero.querySelector(".hero-caption .index").textContent = localized(work.medium);
-    hero.querySelector(".hero-caption h2").textContent = localized(work.title);
-    hero.querySelector(".hero-caption .french").textContent = localized(work.subtitle);
+    hero.querySelector(".hero-art figcaption").textContent = contentText(image.caption) || contentText(work.title);
+    hero.querySelector(".hero-caption .index").textContent = contentText(work.medium);
+    hero.querySelector(".hero-caption h2").textContent = contentText(work.title);
+    hero.querySelector(".hero-caption .french").textContent = contentText(work.subtitle);
     const link = hero.querySelector(".hero-caption .text-link");
     link.href = `#${work.id}`;
-    link.textContent = language === "es" ? "Ver la obra" : "View the work";
+    link.textContent = "Ver la obra";
   }
 
   async function renderSite() {
