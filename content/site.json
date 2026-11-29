@@ -1,7 +1,7 @@
 {
   "works": [
     {
-      "media_position": "above",
+      "media_position": "default",
       "paragraphs": [
         "Cada pieza parte de un retrato original al óleo (15 × 25 cm).",
         "Serie abierta. Ediciones limitadas. Apto para lavavajillas."
@@ -22,7 +22,7 @@
       "introduction": "Serie de ceniceros de vidrio (Ø 11 cm) con retratos de figuras públicas a los que unos adoran y otros detestan, convirtiendo el gesto de apagar un cigarrillo en una forma de desahogo simbólico.",
       "id": "cenizos",
       "availability": "enquire",
-      "media_size": "small"
+      "media_size": null
     },
     {
       "paragraphs": [],
