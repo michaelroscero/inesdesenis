@@ -758,46 +758,6 @@
       },
       "id": "autorretrato",
       "availability": "enquire"
-    },
-    {
-      "paragraphs": {
-        "es": [
-          "prueba parrafo"
-        ],
-        "en": [
-          "test paragraph"
-        ]
-      },
-      "layout": "single",
-      "featured": false,
-      "published": true,
-      "medium": {
-        "es": "ubas",
-        "en": "grapes"
-      },
-      "subtitle": {
-        "es": "texto",
-        "en": "text"
-      },
-      "title": {
-        "es": "preuba",
-        "en": "test"
-      },
-      "images": [
-        {
-          "src": "/assets/uploads/img_6523.jpeg",
-          "alt": {
-            "es": "miguel",
-            "en": "michael"
-          }
-        }
-      ],
-      "introduction": {
-        "es": "esto es una prueba",
-        "en": "this is a text"
-      },
-      "id": "test",
-      "availability": "enquire"
     }
   ]
 }
