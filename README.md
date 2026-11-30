@@ -32,6 +32,7 @@ The purchased domain can remain with its current registrar and be connected to t
 ## Content editing
 
 The CMS editor is at `/admin/`; artwork content is stored in `content/site.json`. The CMS configuration uses Netlify Identity and Git Gateway, which must be enabled and configured on the Netlify site before editors can sign in. Restrict registration to invited editors. The GitHub repository still needs to be connected to Netlify and configured before the editor is live.
+The admin page pins its third-party scripts with Subresource Integrity; update each pinned version and its integrity hash together when upgrading.
 The artwork editor also provides layout controls for media position, one or two columns, and media size. The layout remains responsive and collapses to one column on smaller screens.
 
 The original Spanish HTML artwork markup remains as a fallback if the content file cannot be loaded. Once the JSON is loaded, the portfolio and homepage feature render from the CMS-managed content. Visitors can use their browser's translation feature if they prefer another language.
